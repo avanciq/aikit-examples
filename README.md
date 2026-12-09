@@ -26,7 +26,7 @@ python3 explain_error.py binance "-1013 Filter failure: LOT_SIZE"
 | Client | How |
 |---|---|
 | Claude Code | `claude mcp add --transport http aikit https://api.tradingcheckup.com/aikit/mcp` |
-| Cursor | [Add AIKIT to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=aikit&config=eyJ1cmwiOiJodHRwczovL2FwaS50cmFkaW5nY2hlY2t1cC5jb20vYWlraXQvbWNwIn0%3D) (deeplink; or copy [`mcp-client/mcp_config/cursor_mcp.json`](mcp-client/mcp_config/cursor_mcp.json)) |
+| Cursor | paste this deeplink into your browser's address bar (GitHub does not make `cursor://` links clickable): `cursor://anysphere.cursor-deeplink/mcp/install?name=aikit&config=eyJ1cmwiOiJodHRwczovL2FwaS50cmFkaW5nY2hlY2t1cC5jb20vYWlraXQvbWNwIn0%3D` - or copy [`mcp-client/mcp_config/cursor_mcp.json`](mcp-client/mcp_config/cursor_mcp.json) |
 | VS Code / GitHub Copilot | copy [`mcp-client/mcp_config/vscode_mcp.json`](mcp-client/mcp_config/vscode_mcp.json) to `.vscode/mcp.json` |
 | Claude Desktop | [`mcp-client/mcp_config/claude_desktop_config.json`](mcp-client/mcp_config/claude_desktop_config.json) |
 | Gemini CLI | `gemini extensions install https://github.com/avanciq/aikit-gemini-extension` |
