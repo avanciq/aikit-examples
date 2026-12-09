@@ -1,35 +1,34 @@
 # aikit-examples
 
-Small, runnable examples for [AIKIT](https://tradingcheckup.com/aikit/): an API with dated, sourced exchange rules (tick size, lot step, minimum order size and value, fees, rate limits) for trading-bot builders.
+Small, runnable examples for [AIKIT by Trading Checkup](https://tradingcheckup.com/aikit/?ref=sm.gh.readme): dated, sourced exchange order rules (tick size, lot step, minimum size and value, fees, rate limits, error codes) for people who build trading bots and AI agents.
 
-**Facts and code checks only, not trade ideas or advice.** The examples place no live orders. The optional step uses an exchange **testnet** only.
+**Facts and code checks only, not trade ideas or financial advice.** Nothing here places a live order or asks for exchange keys.
 
-## What's here
-- `aikit_client.py` - 40-line client (standard library only) and a round-down helper.
-- `bot_example.py` - pre-trade check: ask AIKIT for the rules for a symbol, round price to the tick and size to the lot step, check minimum size and minimum value, then (optional) send a limit order to the exchange testnet with ccxt.
-- `test_offline.py` - tests that need no network.
+## Folders
+| Folder | What it shows |
+|---|---|
+| [`ccxt-preorder-guard/`](ccxt-preorder-guard/) | `safe_create_order()`: AIKIT `check_order` in front of ccxt `create_order`. Dry run by default, fails open if AIKIT is unreachable. |
+| [`mcp-client/`](mcp-client/) | 80-line standard-library MCP client (streamable HTTP) + ready config for Claude Code, Claude Desktop, Cursor and VS Code. |
+| [`rest-bot-snippet/`](rest-bot-snippet/) | curl and `requests` snippets, plus `verify_receipt.py` to check a signed rules-snapshot receipt offline (ed25519). |
+| [`demos/`](demos/) | Three short scripts: order pre-check over MCP, trading error explainer (Binance, MT5, Bybit, OKX), receipt verification. |
+| `aikit_client.py`, `bot_example.py` | The original 40-line client and a round-to-tick/lot pre-trade example (optional exchange testnet step). |
 
-## Run it (2 minutes)
+Each folder has an `out/` file captured from a real run on 9 Dec 2026, including what your code sees when the free allowance is used up (HTTP 402 with a top-up link; handle it as "unknown" and fail open).
+
+## Quick start (2 minutes)
 ```bash
-git clone https://github.com/avanciq/aikit-examples && cd aikit-examples
-# free beta key, 25 credits, no sign-up (one per network per 30 days):
-export AIKIT_KEY=$(curl -s -X POST https://api.tradingcheckup.com/v1/aikit/trial | python3 -c "import sys,json;print(json.load(sys.stdin)['key'])")
-python3 bot_example.py
+git clone https://github.com/avanciq/aikit-examples && cd aikit-examples/demos
+python3 precheck_mcp.py okx BTC-USDT-SWAP buy limit 0.001 50000.05
+python3 explain_error.py binance "-1013 Filter failure: LOT_SIZE"
 ```
-Output (example):
-```
-asked: price=50000.1234 qty=0.00123456 -> ok (rules from AIKIT, receipts [...])
-rounded: price=50000.12 qty=0.00123
-dry run: nothing sent.
-```
-Using RapidAPI instead: `export RAPIDAPI_KEY=... RAPIDAPI_HOST=...` (copy the host from the code snippet on the Endpoints tab) - see `.env.example`.
 
-## Testnet step (optional)
-Set `PLACE_TESTNET_ORDER=1`, `EXCHANGE_TESTNET_KEY`, `EXCHANGE_TESTNET_SECRET` (testnet keys only; `pip install ccxt`). Keys are read from the environment, never from code. Never use keys that can trade real money.
+## Free use and keys
+- No key: 10 calls a day per conversation over MCP; keyless REST covers venues, order check, public key and receipts.
+- Free trial key, no sign-up (200 credits or 14 days): `curl -X POST https://api.tradingcheckup.com/v1/aikit/trial`
+- Prepaid credits from US$5: https://tradingcheckup.com/pricing/?ref=sm.gh.readme
+- MCP server: `https://api.tradingcheckup.com/aikit/mcp` (listed in the official MCP Registry as `com.tradingcheckup/aikit`).
 
-## Notes
-- Every AIKIT fact has an official source URL, a read date and a signed receipt (`/v1/aikit/receipts/{id}`).
-- Facts are re-read daily and can change. A missing fact is reported as missing; fall back to the exchange's own API.
-- Limits: free beta key = 25 credits (1 per lookup).
+## Limits
+Every fact has an official source URL and a read date. Rules can change after they were read; a missing fact is reported as "not covered", never guessed. AIKIT does not check balances, permissions or open orders, and does not say whether to trade.
 
 MIT licence.

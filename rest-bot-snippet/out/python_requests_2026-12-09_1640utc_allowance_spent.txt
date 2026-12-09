@@ -1,0 +1,7 @@
+[venues] HTTP 200 201 ms: 10 venues -> binance, bitget, bybit, coinbase, gate, ibkr, kraken, kucoin, mt5, okx
+[symbol_spec] HTTP 400 45 ms: key_needed: This tool needs an AIKIT key. Get a free 14-day trial key (200 credits) with no sign-up: POST https://api.tradingcheckup.com/v1/aikit/trial 
+   -> REST symbol/error/facts need a key (free trial key or prepaid); keyless REST covers venues + order-check + public-key. MCP keyless covers all cheap tools 10/day.
+[explain_error] HTTP 400 59 ms: mt5 10014 -> key_needed
+[order_check] HTTP 402 87 ms: None | None | rules_as_of None
+   receipt: None | free calls left today: None | Paycall-Charged: None
+   -> free allowance used for today: the answer tells you the price and the buy link; a prepaid key has no daily cap.

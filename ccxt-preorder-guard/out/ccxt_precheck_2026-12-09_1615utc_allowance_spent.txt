@@ -1,0 +1,6 @@
+aikit: HTTP 402 payment_required -> fail open
+aikit: HTTP 402 payment_required -> fail open
+aikit: HTTP 402 payment_required -> fail open
+FORWARD  BTC/USDT:USDT buy limit 0.001 @ 50000.05: None | receipt None | None ms (dry run, not sent)
+FORWARD  BTC/USDT:USDT buy limit 0.01 @ 50000.0: None | receipt None | None ms (dry run, not sent)
+FORWARD  ETH/USDT buy limit 0.5 @ 2000.5: None | receipt None | None ms (dry run, not sent)

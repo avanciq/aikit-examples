@@ -1,0 +1,8 @@
+[venues] HTTP 200 128 ms: 10 venues -> binance, bitget, bybit, coinbase, gate, ibkr, kraken, kucoin, mt5, okx
+[symbol_spec] HTTP 400 41 ms: key_needed: This tool needs an AIKIT key. Get a free 14-day trial key (200 credits) with no sign-up: POST https://api.tradingcheckup.com/v1/aikit/trial 
+   -> REST symbol/error/facts need a key (free trial key or prepaid); keyless REST covers venues + order-check + public-key. MCP keyless covers all cheap tools 10/day.
+[explain_error] HTTP 400 44 ms: mt5 10014 -> key_needed
+[order_check] HTTP 200 83 ms: fails_venue_rules | 2 of 10 checked rules not met: tickSize, stepSize | rules_as_of 2026-12-09T00:05:08Z
+   FAIL binance.PRICE_FILTER.tickSize: you 61234.567 vs venue {'minPrice': '0.01000000', 'maxPrice': '1000000.00000000', 'tickSize': '0.01000000'} -> pass with {'nearest_below': '61234.56', 'nearest_above': '61234.57'} (venue error -1013)
+   FAIL binance.LOT_SIZE.stepSize: you 0.00123456 vs venue {'minQty': '0.00001000', 'maxQty': '9000.00000000', 'stepSize': '0.00001000'} -> pass with {'nearest_below': '0.00123', 'nearest_above': '0.00124'} (venue error -1013)
+   receipt: rcp_015065697e43a451f8b5 | free calls left today: 0 | Paycall-Charged: None

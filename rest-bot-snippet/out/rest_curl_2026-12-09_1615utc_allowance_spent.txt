@@ -1,0 +1,29 @@
+### 1. Which exchanges / topics are covered (free)
+10 venues: binance(62 facts), bitget(66 facts), bybit(38 facts), coinbase(32 facts), gate(27 facts), ibkr(11 facts), kraken(67 facts), kucoin(38 facts), mt5(25 facts), okx(86 facts)
+
+### 2. Symbol rules: OKX BTC-USDT-SWAP tick / lot / min (1 credit). REST needs a key for this tool: free trial key = POST /v1/aikit/trial (200 credits / 14 days, one per network per 30 days); keyless MCP gets 10/day
+    (free trial key request shown, answer below; if this network already used its trial you see that message)
+{"error": "this network already got a free trial in the last 30 days", "buy_url": "https://tradingcheckup.com/aikit/#pricing"}
+    export AIKIT_KEY=akt_...; then: curl -H "Authorization: Bearer $AIKIT_KEY" "https://api.tradingcheckup.com/v1/aikit/symbol?venue=okx&symbol=BTC-USDT-SWAP"
+    keyless answer today:
+{
+    "status": "key_needed",
+    "message": "This tool needs an AIKIT key. Get a free 14-day trial key (200 credits) with no sign-up: POST https://api.tradingcheckup.com/v1/aikit/trial (the MCP package does this for you).",
+    "disclaimer": "Information and code checks only, not financial advice."
+}
+
+### 3. Explain an exchange error code: Binance -1013 (1 credit; key or MCP keyless - REST keyless answer shown)
+{
+    "status": "key_needed",
+    "message": "This tool needs an AIKIT key. Get a free 14-day trial key (200 credits) with no sign-up: POST https://api.tradingcheckup.com/v1/aikit/trial (the MCP package does this for you).",
+    "disclaimer": "Information and code checks only, not financial advice."
+}
+
+### 4. Pre-order rule check: would this order be rejected? (1 credit; failed calls are free)
+result: None | None
+rules_as_of: None
+receipt: None
+free calls left today: None
+
+### 5. Public key to verify receipts offline (free)
+{"alg": "ed25519", "key_id": "aikit-0a5f6093a387", "public_key": "IJE1jZDVJ6eYySI3glXI47QBSAGKpQ7sFt05Uz4ASH8="}

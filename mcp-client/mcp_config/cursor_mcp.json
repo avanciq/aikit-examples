@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aikit": {
+      "url": "https://api.tradingcheckup.com/aikit/mcp",
+      "headers": { "Authorization": "Bearer pc_YOUR_PREPAID_KEY" }
+    }
+  }
+}

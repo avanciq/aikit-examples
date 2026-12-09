@@ -1,0 +1,3 @@
+VERIFIED ed25519 key_id=aikit-0a5f6093a387 receipt=rcp_ae6a8ab5cdcccb41bc89
+snapshot venue=okx fetched_at=2026-12-09T00:05:08Z symbols=2114 sha256=94eaf49ee36ceffd86e667cb8b4364ce41a602643be77ec6312e1f52cac7cf30
+sources=['https://www.okx.com/api/v5/public/instruments?instType=SPOT', 'https://www.okx.com/api/v5/public/instruments?instType=SWAP', 'https://www.okx.com/api/v5/public/instruments?instType=FUTURES']

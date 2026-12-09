@@ -1,0 +1,6 @@
+BLOCKED  BTC/USDT:USDT buy limit 0.001 @ 50000.05: 3 of 5 checked rules not met: tickSz, lotSz, minSz | rules as of 2026-12-09T00:05:08Z | receipt rcp_ae6a8ab5cdcccb41bc89
+         okx.SWAP.tickSz: yours 50000.05 vs venue {'tickSz': '0.1'} -> pass with {'nearest_below': '50000', 'nearest_above': '50000.1'} (venue error 51150)
+         okx.SWAP.lotSz: yours 0.001 vs venue {'lotSz': '0.01', 'minSz': '0.01'} -> pass with {'nearest_below': None, 'nearest_above': '0.01', 'note': 'zero is not a valid size'} (venue error 51121)
+         okx.SWAP.minSz: yours 0.001 vs venue {'lotSz': '0.01', 'minSz': '0.01'} -> pass with {'nearest_below': None, 'nearest_above': '0.01', 'note': 'no smaller size passes; the smallest passing size is minSz'} (venue error 51020)
+FORWARD  BTC/USDT:USDT buy limit 0.01 @ 50000.0: All 5 checked rules met; 1 could not be checked (see checks with status unknown) | receipt rcp_ae6a8ab5cdcccb41bc89 | 47 ms (dry run, not sent)
+FORWARD  ETH/USDT buy limit 0.5 @ 2000.5: All 6 checked rules met; 1 could not be checked (see checks with status unknown) | receipt rcp_ae6a8ab5cdcccb41bc89 | 51 ms (dry run, not sent)
