@@ -22,6 +22,18 @@ python3 precheck_mcp.py okx BTC-USDT-SWAP buy limit 0.001 50000.05
 python3 explain_error.py binance "-1013 Filter failure: LOT_SIZE"
 ```
 
+## Install in one click
+| Client | How |
+|---|---|
+| Claude Code | `claude mcp add --transport http aikit https://api.tradingcheckup.com/aikit/mcp` |
+| Cursor | [Add AIKIT to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=aikit&config=eyJ1cmwiOiJodHRwczovL2FwaS50cmFkaW5nY2hlY2t1cC5jb20vYWlraXQvbWNwIn0%3D) (deeplink; or copy [`mcp-client/mcp_config/cursor_mcp.json`](mcp-client/mcp_config/cursor_mcp.json)) |
+| VS Code / GitHub Copilot | copy [`mcp-client/mcp_config/vscode_mcp.json`](mcp-client/mcp_config/vscode_mcp.json) to `.vscode/mcp.json` |
+| Claude Desktop | [`mcp-client/mcp_config/claude_desktop_config.json`](mcp-client/mcp_config/claude_desktop_config.json) |
+| Gemini CLI | `gemini extensions install https://github.com/avanciq/aikit-gemini-extension` |
+| Any MCP client | URL `https://api.tradingcheckup.com/aikit/mcp` (streamable HTTP, no key to start) |
+
+[![AIKIT MCP connector](https://glama.ai/mcp/connectors/com.tradingcheckup/aikit/badges/score.svg)](https://glama.ai/mcp/connectors/com.tradingcheckup/aikit)
+
 ## Free use and keys
 - No key: 10 calls a day per conversation over MCP; keyless REST covers venues, order check, public key and receipts.
 - Free trial key, no sign-up (200 credits or 14 days): `curl -X POST https://api.tradingcheckup.com/v1/aikit/trial`
