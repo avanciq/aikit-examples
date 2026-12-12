@@ -44,3 +44,7 @@ python3 explain_error.py binance "-1013 Filter failure: LOT_SIZE"
 Every fact has an official source URL and a read date. Rules can change after they were read; a missing fact is reported as "not covered", never guessed. AIKIT does not check balances, permissions or open orders, and does not say whether to trade.
 
 MIT licence.
+
+## ccxt wrapper: check before you send
+
+[ccxt-order-check](https://github.com/avanciq/ccxt-order-check) wraps a ccxt exchange (Python or Node.js) so every `create_order` is checked against the venue's published rules first; a freqtrade mixin is included. Free and MIT-licensed.
