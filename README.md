@@ -26,8 +26,8 @@ python3 explain_error.py binance "-1013 Filter failure: LOT_SIZE"
 | Client | How |
 |---|---|
 | Claude Code | `claude mcp add --transport http aikit https://api.tradingcheckup.com/aikit/mcp` |
-| Cursor | paste this deeplink into your browser's address bar (GitHub does not make `cursor://` links clickable): `cursor://anysphere.cursor-deeplink/mcp/install?name=aikit&config=eyJ1cmwiOiJodHRwczovL2FwaS50cmFkaW5nY2hlY2t1cC5jb20vYWlraXQvbWNwIn0%3D` - or copy [`mcp-client/mcp_config/cursor_mcp.json`](mcp-client/mcp_config/cursor_mcp.json) |
-| VS Code / GitHub Copilot | copy [`mcp-client/mcp_config/vscode_mcp.json`](mcp-client/mcp_config/vscode_mcp.json) to `.vscode/mcp.json` |
+| Cursor | [Add to Cursor](https://cursor.com/en/install-mcp?name=aikit&config=eyJ1cmwiOiJodHRwczovL2FwaS50cmFkaW5nY2hlY2t1cC5jb20vYWlraXQvbWNwIn0%3D) - or copy [`mcp-client/mcp_config/cursor_mcp.json`](mcp-client/mcp_config/cursor_mcp.json) |
+| VS Code / GitHub Copilot | [Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=aikit&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//api.tradingcheckup.com/aikit/mcp%22%7D) - or copy [`mcp-client/mcp_config/vscode_mcp.json`](mcp-client/mcp_config/vscode_mcp.json) to `.vscode/mcp.json` |
 | Claude Desktop | [`mcp-client/mcp_config/claude_desktop_config.json`](mcp-client/mcp_config/claude_desktop_config.json) |
 | Gemini CLI | `gemini extensions install https://github.com/avanciq/aikit-gemini-extension` |
 | Any MCP client | URL `https://api.tradingcheckup.com/aikit/mcp` (streamable HTTP, no key to start) |
